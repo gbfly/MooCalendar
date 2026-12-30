@@ -76,9 +76,9 @@ pnpm preview
 
 ### 1. 创建 Worker 并连接 Git 仓库
 
-1. 登录 Cloudflare Dashboard，进入 **Workers & Pages** → **Create** → **Worker** → **Connect to Git**。
+1. 登录 Cloudflare Dashboard，进入 **Workers & Pages** → **Create** → **Connect to Git**。
 2. 选择本仓库，配置构建与部署命令：
-   - **Build command**：`pnpm build`
+   - **Build command**：`pnpm run build`
    - **Deploy command**：`npx wrangler deploy`
    - **Environment variables（可选）**：`NODE_VERSION = 22`（需满足 `^20.19.0 || >=22.12.0`），如需启用 Corepack 可设置 `COREPACK_ENABLE_STRICT = 0` 或按平台指引启用 `pnpm@12.30.1`。
 3. 保存并触发首次部署。`wrangler.jsonc`（`assets.directory: "./dist"`、`not_found_handling: "single-page-application"`）与 `public/_headers` 会自动生效。
