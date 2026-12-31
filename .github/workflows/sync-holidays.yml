@@ -2,8 +2,8 @@ name: Sync Holiday Data
 
 on:
   schedule:
-    # 临时验证：每 5 分钟自动检查当年与次年法定节假日数据（验证后恢复每日 UTC 02:15）
-    - cron: '*/5 * * * *'
+    # 每日 UTC 02:15（北京时间 10:15）自动检查当年与次年法定节假日数据
+    - cron: '15 2 * * *'
   workflow_dispatch:
 
 permissions:
