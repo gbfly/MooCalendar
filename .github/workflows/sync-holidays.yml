@@ -2,8 +2,8 @@ name: Sync Holiday Data
 
 on:
   schedule:
-    # 每日 UTC 02:15（北京时间 10:15）自动检查当年与次年法定节假日数据
-    - cron: '15 2 * * *'
+    # 每日 UTC 02:37（北京时间 10:37）避开整点/刻钟调度高峰，自动检查当年与次年法定节假日数据
+    - cron: '37 2 * * *'
   workflow_dispatch:
 
 permissions:

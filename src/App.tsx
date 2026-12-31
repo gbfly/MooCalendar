@@ -264,21 +264,36 @@ function App() {
   return (
     <div className="viewport-stage">
       <main className="calendar-shell" aria-label="MooCalendar 哞历">
+        <div className="portal-bar">
+          <div className="portal-brand">
+            <span className="portal-brand-dot" aria-hidden="true" />
+            <span className="portal-brand-en">MooCalendar</span>
+            <span className="portal-brand-zh">哞历</span>
+          </div>
+          <a className="portal-back-link" href="https://uucow.com/">
+            <span aria-hidden="true">←</span> uucow 哞工具箱
+          </a>
+        </div>
+
         <header className="top-toolbar">
           <div className="view-track" role="tablist" aria-label="日历视图切换">
             <button
+              id="calendar-tab-week"
               type="button"
               role="tab"
               aria-selected={viewMode === 'week'}
+              aria-controls="calendar-grid-panel"
               className={`view-segment ${viewMode === 'week' ? 'is-active' : ''}`}
               onClick={() => setViewMode('week')}
             >
               周
             </button>
             <button
+              id="calendar-tab-month"
               type="button"
               role="tab"
               aria-selected={viewMode === 'month'}
+              aria-controls="calendar-grid-panel"
               className={`view-segment ${viewMode === 'month' ? 'is-active' : ''}`}
               onClick={() => setViewMode('month')}
             >
@@ -496,7 +511,13 @@ function App() {
           </div>
         </section>
 
-        <section className="calendar-well" aria-label={viewMode === 'week' ? '周视图日历' : '月视图日历'}>
+        <section
+          id="calendar-grid-panel"
+          className="calendar-well"
+          role="tabpanel"
+          aria-labelledby={viewMode === 'week' ? 'calendar-tab-week' : 'calendar-tab-month'}
+          aria-label={viewMode === 'week' ? '周视图日历' : '月视图日历'}
+        >
           <div
             className="calendar-table"
             role="grid"

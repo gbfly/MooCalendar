@@ -12,17 +12,17 @@
   /* Typography & ink */
   --text-primary: #1f242e;
   --text-secondary: #535e72;
-  --text-muted: #768296;
-  --text-faint: #a9b3c2;
+  --text-muted: #59647a;
+  --text-faint: #5c677d;
 
   /* Accents */
   --accent-coral: #e86942;
-  --accent-coral-strong: #d9522b;
+  --accent-coral-strong: #b83e18;
   --accent-coral-soft: rgba(232, 105, 66, 0.12);
   --badge-rest-bg: rgba(16, 185, 129, 0.14);
-  --badge-rest-text: #0f766e;
+  --badge-rest-text: #0d6860;
   --badge-work-bg: rgba(232, 105, 66, 0.14);
-  --badge-work-text: #c2410c;
+  --badge-work-text: #a83408;
   --notice-bg: rgba(245, 158, 11, 0.13);
   --notice-text: #92400e;
 
@@ -89,8 +89,8 @@
 
   --text-primary: #eef2f7;
   --text-secondary: #b4c0d2;
-  --text-muted: #8a97ac;
-  --text-faint: #596579;
+  --text-muted: #96a3b9;
+  --text-faint: #8e9bb2;
 
   --accent-coral: #ff825c;
   --accent-coral-strong: #ff8e6b;
