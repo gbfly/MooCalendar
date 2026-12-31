@@ -21,9 +21,13 @@ import { createLunarCalculator, pickPrimaryLunarFestival } from './lunar'
 import { getSolarFestivals } from './solarFestivals'
 import {
   DEFAULT_THEME,
+  THEME_COOKIE_NAME,
   THEME_STORAGE_KEY,
+  buildThemeCookieHeader,
+  getCookieDomain,
   getSavedTheme,
   persistTheme,
+  readThemeFromCookie,
 } from './theme'
 import {
   CHINA_TIMEZONE,
@@ -216,5 +220,45 @@ describe('MooCalendar theme persistence', () => {
 
     persistTheme('light', mockStorage)
     expect(getSavedTheme(mockStorage)).toBe('light')
+  })
+
+  it('prefers shared uucow-theme cookie, falls back to moocalendar-theme, and dual-writes', () => {
+    const store = new Map<string, string>([[THEME_STORAGE_KEY, 'dark']])
+    const mockStorage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value)
+      },
+    }
+
+    expect(getCookieDomain('calendar.uucow.com')).toBe('.uucow.com')
+    expect(getCookieDomain('localhost')).toBeNull()
+    expect(readThemeFromCookie('foo=1; uucow-theme=dark')).toBe('dark')
+
+    // Cookie overrides moocalendar-theme localStorage
+    expect(getSavedTheme(mockStorage, { cookie: 'uucow-theme=light' })).toBe('light')
+    // Missing or invalid cookie falls back to moocalendar-theme localStorage
+    expect(getSavedTheme(mockStorage, { cookie: '' })).toBe('dark')
+    expect(getSavedTheme(mockStorage, { cookie: 'uucow-theme=invalid' })).toBe('dark')
+
+    // Dual-writes Domain=.uucow.com cookie + moocalendar-theme in production
+    const prodDoc = { cookie: '' }
+    persistTheme('dark', mockStorage, prodDoc, {
+      hostname: 'calendar.uucow.com',
+      protocol: 'https:',
+    })
+    expect(prodDoc.cookie).toContain(`${THEME_COOKIE_NAME}=dark`)
+    expect(prodDoc.cookie).toContain('Domain=.uucow.com')
+    expect(prodDoc.cookie).toContain('Secure')
+    expect(store.get(THEME_STORAGE_KEY)).toBe('dark')
+
+    // Falls back to host-only cookie on localhost
+    const localHeader = buildThemeCookieHeader('dark', {
+      hostname: 'localhost',
+      protocol: 'http:',
+    })
+    expect(localHeader).toContain(`${THEME_COOKIE_NAME}=dark`)
+    expect(localHeader).not.toContain('Domain=')
+    expect(localHeader).not.toContain('Secure')
   })
 })
